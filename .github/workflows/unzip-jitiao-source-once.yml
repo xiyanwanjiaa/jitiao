@@ -1,0 +1,37 @@
+name: Unzip jitiao source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive into repository root and commit
+        run: |
+          set -eux
+          rm -rf /tmp/jitiao-unzip
+          mkdir -p /tmp/jitiao-unzip
+          unzip -q jitiao-oss-full.zip -d /tmp/jitiao-unzip
+          rm -rf /tmp/jitiao-unzip/__MACOSX
+          echo "Files in archive:"
+          find /tmp/jitiao-unzip -type f | sort
+          echo "File count:"
+          find /tmp/jitiao-unzip -type f | wc -l
+          shopt -s dotglob nullglob
+          top=(/tmp/jitiao-unzip/*)
+          src=/tmp/jitiao-unzip
+          if [ "${#top[@]}" -eq 1 ] && [ -d "${top[0]}" ]; then
+            src="${top[0]}"
+          fi
+          rm -rf "$src/.git"
+          cp -a "$src"/. .
+          rm -f jitiao-oss-full.zip .github/workflows/unzip-jitiao-source-once.yml
+          find .github -type d -empty -delete 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add jitiao source"
+          git push origin HEAD:main
