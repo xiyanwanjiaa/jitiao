@@ -41,8 +41,13 @@
 
 感谢以下作者与项目为极调提供的参考与帮助：
 
-- MoWei
-- yc9559
-- CuprumTurbo
-- YC 管理器作者
-    
+- [MoWei](https://github.com/MoWei-2077/MW_CpuTurboScheduler)
+- [yc9559](https://github.com/yc9559/uperf)
+- [chenzyadb](https://github.com/chenzyadb/CuprumTurbo-Scheduler)
+- [XSheeee](https://github.com/XSheeee/CS-Controller)
+- Sulisong
+
+
+
+
+
