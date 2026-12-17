@@ -1,0 +1,41 @@
+name: Unzip jitiao source
+
+on:
+  push:
+    paths:
+      - ".github/workflows/unzip-jitiao-source-once.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract source archive
+        run: |
+          set -eux
+          rm -rf /tmp/jitiao-src
+          mkdir -p /tmp/jitiao-src
+          unzip -q jitiao-src-0.3.53.zip -d /tmp/jitiao-src
+          SRC=/tmp/jitiao-src
+          if [ ! -f "$SRC/app/build.gradle.kts" ]; then
+            INNER=$(find "$SRC" -mindepth 2 -maxdepth 3 -path '*/app/build.gradle.kts' | head -n 1)
+            test -n "$INNER"
+            SRC=$(dirname "$(dirname "$INNER")")
+          fi
+          test -f "$SRC/app/build.gradle.kts"
+          grep -Eq 'versionName[[:space:]]*=[[:space:]]*"0\.3\.53"' "$SRC/app/build.gradle.kts"
+          rm -rf "$SRC/.git" "$SRC/__MACOSX"
+          cp -a "$SRC"/. .
+          rm -f jitiao-src-0.3.53.zip
+          rm -f .github/workflows/unzip-jitiao-source-once.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update jitiao source to v0.3.53"
+          git push
