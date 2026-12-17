@@ -15,6 +15,7 @@
 <p align="center">
   <img src="docs/screenshots/shot-yc-home.jpg" width="260" alt="YC（uperf）在跑，极调接管 GPU" />
   <img src="docs/screenshots/shot-yc-switches.jpg" width="260" alt="YC 在跑，开关一览" />
+  <br />
   <img src="docs/screenshots/shot-cs-home.jpg" width="260" alt="CS 在跑，极调接管 GPU" />
   <img src="docs/screenshots/shot-settings.jpg" width="260" alt="设置与小极主题" />
 </p>
