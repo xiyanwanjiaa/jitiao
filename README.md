@@ -36,3 +36,13 @@
 - 构建方法见 [BUILDING.md](BUILDING.md)。
 
 戏言玩家 与 Muse 好大儿 共同制作。GPLv3 开源。
+
+## 鸣谢
+
+感谢以下作者与项目为极调提供的参考与帮助：
+
+- MoWei
+- yc9559
+- CuprumTurbo
+- YC 管理器作者
+    
