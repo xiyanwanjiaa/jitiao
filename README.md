@@ -1,6 +1,6 @@
 # 极调
 
-![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg) ![Platform: Android](https://img.shields.io/badge/Platform-Android-green.svg) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF.svg) ![Version: 0.3.52](https://img.shields.io/badge/Version-0.3.52-orange.svg)
+![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg) ![Platform: Android](https://img.shields.io/badge/Platform-Android-green.svg) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF.svg) ![Version: 0.3.53](https://img.shields.io/badge/Version-0.3.53-orange.svg)
 
 > 一款极其简单的调度管理器。**只补 GPU 调度，不补 CPU 调度。**
 
