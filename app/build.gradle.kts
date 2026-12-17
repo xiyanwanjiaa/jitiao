@@ -10,8 +10,8 @@ android {
         applicationId = "com.haodaer.jitiao"
         minSdk = 28
         targetSdk = 34
-        versionCode = 65
-        versionName = "0.3.52"
+        versionCode = 66
+        versionName = "0.3.53"
     }
     // 发布签名：keystore 不进仓库。本地放 keystore.properties
     // （storeFile/storePassword/keyAlias/keyPassword 四行）才会签 release，

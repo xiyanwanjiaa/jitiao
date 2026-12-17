@@ -15,7 +15,6 @@
 <p align="center">
   <img src="docs/screenshots/shot-yc-home.jpg" width="260" alt="YC（uperf）在跑，极调接管 GPU" />
   <img src="docs/screenshots/shot-yc-switches.jpg" width="260" alt="YC 在跑，开关一览" />
-  <br />
   <img src="docs/screenshots/shot-cs-home.jpg" width="260" alt="CS 在跑，极调接管 GPU" />
   <img src="docs/screenshots/shot-settings.jpg" width="260" alt="设置与小极主题" />
 </p>
@@ -29,6 +28,7 @@
 5. **按应用规则** — CPU 档按应用切（均衡/性能/省电），GPU 手动规则覆盖自动；关屏切省电。
 6. **七套小极主题** — 极系列看板娘小极，换主题就是换一套颜色的风衣，壁纸配色头像一起换；GPU 档位还有六档 Q 版小极形象跟着变。
 7. **日志与一键反馈** — 导出日志、预览确认、点发送才联网，包名自动打码。
+8. **更新提醒** — 启动时静默查一眼 GitHub 发布页，真有新版才在设置「关于 · 极系列」提一句，点提示跳浏览器下载；不弹窗、不自动下载，某个版本可点「忽略这个版本」不再提醒。
 
 ## 说明
 
@@ -36,19 +36,12 @@
 - 极调是极系列的一员：[极播](https://github.com/xiyanwanjiaa/jibo-player)（本地播放器）、[极播 TV 版](https://github.com/xiyanwanjiaa/jibo-tv)、[极清](https://github.com/xiyanwanjiaa/jiqing)（Windows 磁盘清理）、[小极人设页](https://xiyanwanjiaa.github.io/jiqing/xiaoji.html)。
 - 构建方法见 [BUILDING.md](BUILDING.md)。
 
-戏言玩家 与 Muse 好大儿 共同制作。GPLv3 开源。
-
 ## 鸣谢
 
-感谢以下作者与项目为极调提供的参考与帮助：
+- **MoWei** — CpuTurboScheduler（CS）作者。极调识别的第一个后端，CPU 调度这块一直是他打的底子。
+- **yc9559** — uperf（YC）作者。极调识别的第二个后端，档位和配置形状都按官方全集核过。
+- **CuprumTurbo（CT）** — CuprumTurbo 作者。GPU 怎么管、常驻守护怎么干活，极调学了不少他的思路。
 
-- [MoWei](https://github.com/MoWei-2077/MW_CpuTurboScheduler)
-- [yc9559](https://github.com/yc9559/uperf)
-- [chenzyadb](https://github.com/chenzyadb/CuprumTurbo-Scheduler)
-- [XSheeee](https://github.com/XSheeee/CS-Controller)
-- Sulisong
+极调只补他们没补的 GPU 那块，不抢 CPU 调度的活。学的是方法，代码是自己写的。
 
-
-
-
-
+戏言玩家 与 Muse 好大儿 共同制作。GPLv3 开源。

@@ -4197,8 +4197,8 @@ object DiagExport {
 
 /**
  * 一键反馈（v0.3.27，用户要求照极清那套）：用户写一句话，附导出日志
- * （包名打码版），经中继 Worker 发到极清仓 Issues，标题 Worker 强制加
- * 【极调】前缀。预览与发送共用 buildPayload 组装、逐字一致，用户亲手
+ * （包名打码版），经中继 Worker 发到极调仓（xiyanwanjiaa/jitiao）Issues，
+ * 一个 APP 对应一个反馈渠道。预览与发送共用 buildPayload 组装、逐字一致，用户亲手
  * 点发送才联网（极调首次联网，只此一处）。限制在 Worker 侧：限流、
  * 大小上限、字段白名单、全局熔断。
  */

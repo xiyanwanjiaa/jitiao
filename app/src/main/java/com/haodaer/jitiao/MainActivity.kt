@@ -216,6 +216,9 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        // 更新渠道：启动静默查一次发布页，真有新版只在设置关于区
+        // 提一行（不弹窗不自动下载，失败无痕，见 UpdateCheck）。
+        UpdateCheck.checkAtStartup(this)
         setContent { MainScreen() }
     }
 }
@@ -1080,8 +1083,32 @@ fun MainScreen() {
                             ) { Text("一键反馈", color = OnAccent, fontSize = 13.sp) }
                             Divider(Modifier.padding(vertical = 12.dp))
                             Text("关于 · 极系列", color = LocalPal.current.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                            Text("极调 v$appVersion，天玑调度管理器。", color = LocalPal.current.sub, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                            Text("极调 v$appVersion，调度管理器。", color = LocalPal.current.sub, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                            // 更新提示：上次静默检查发现严格更新的版本且没被忽略才出现；
+                            // 点提示跳浏览器去发布页下载，「忽略这个版本」只静默该版。
+                            var ignoredTag by remember { mutableStateOf(UpdateCheck.ignoredTag(ctx)) }
+                            val latestFound = remember { UpdateCheck.latestFound(ctx) }
+                            val updateTag = latestFound?.first
+                            if (updateTag != null && updateTag != ignoredTag &&
+                                appVersion.isNotEmpty() && UpdateCheck.isNewer(updateTag, appVersion)
+                            ) {
+                                TextButton(
+                                    onClick = { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.releaseUrl(updateTag))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
+                                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)
+                                ) {
+                                    Text("发现新版：${latestFound.second}（点此去下载）", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                                        style = TextStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline, shadow = LocalPal.current.shadow))
+                                }
+                                TextButton(
+                                    onClick = { UpdateCheck.setIgnoredTag(ctx, updateTag); ignoredTag = updateTag },
+                                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)
+                                ) {
+                                    Text("忽略这个版本", color = LocalPal.current.sub, fontSize = 13.sp)
+                                }
+                            }
+                            Text("启动时会静默查一眼有没有新版，真有才在这里提一句，不弹窗、不自动下载。", color = LocalPal.current.sub, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                             listOf(
+                                "极调 · 项目地址（GitHub）" to UpdateCheck.REPO_URL,
                                 "极播 · 本地/NAS 直连播放器" to "https://github.com/xiyanwanjiaa/jibo-player",
                                 "极清 · 简单型磁盘文件清理分析器" to "https://github.com/xiyanwanjiaa/jiqing",
                                 "小极 · 极系列看板娘人设页" to "https://xiyanwanjiaa.github.io/jiqing/xiaoji.html"
