@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">极调</string>
+    <string name="sched_service_desc">极调的自动调度监听：感知当前前台应用，按你在极调里设的规则给 CpuTurboScheduler 切档。不读取界面内容，只看当前是哪个应用。</string>
+</resources>
